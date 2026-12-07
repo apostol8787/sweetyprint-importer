@@ -13,11 +13,12 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '17'
-      - uses: android-actions/setup-android@v4
-      - name: Install Gradle and Build Debug APK
+      - uses: android-actions/setup-android@v3
+      - name: Build Debug APK
         run: |
-          sudo apt-get update && sudo apt-get install -y gradle
-          gradle assembleDebug --no-daemon
+          wget -q https://services.gradle.org/distributions/gradle-8.7-bin.zip -O /tmp/gradle.zip
+          unzip -q /tmp/gradle.zip -d /tmp/gradle
+          /tmp/gradle/gradle-8.7/bin/gradle assembleDebug --no-daemon
       - uses: actions/upload-artifact@v4
         with:
           name: app-debug
